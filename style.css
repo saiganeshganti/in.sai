@@ -4411,9 +4411,9 @@ select:focus-visible {
 }
 
 /* =========================================================
-   FINAL CURSOR RULE
-   Keep the existing UI colours and JavaScript behaviour.
-   Hide the mouse cursor everywhere except editable text fields.
+   FINAL CURSOR VISIBILITY RULE
+   Keep the normal mouse arrow visible across every page.
+   Editable fields retain the text cursor.
 ========================================================= */
 
 html,
@@ -4426,7 +4426,7 @@ label,
 .card,
 .navbar,
 .navbar nav a {
-    cursor: none !important;
+    cursor: default !important;
 }
 
 input,
