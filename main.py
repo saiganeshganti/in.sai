@@ -212,22 +212,84 @@ SMTP_HOST = os.getenv("SMTP_HOST", "smtp.gmail.com")
 SMTP_PORT = int(os.getenv("SMTP_PORT", "465"))
 
 # =========================================================
-# SYSTEM EMAIL (separate from any recruiter's own Gmail)
+# PASSWORD RESET EMAIL - RESEND API
 # =========================================================
-# Used ONLY for transactional emails the platform itself sends --
-# right now, just password reset links. A locked-out recruiter may
-# not have connected their own Gmail yet, so reset emails can't rely
-# on per-recruiter SMTP credentials the way bulk outreach does.
+# Password-reset emails use Resend's HTTPS API instead of SMTP.
+# This works on Render Free because it uses HTTPS on port 443.
 #
-# Set these on Render as environment variables (can be the same Gmail
-# + App Password you used for the old shared SMTP_EMAIL, or a fresh one):
-#   SYSTEM_SMTP_EMAIL
-#   SYSTEM_SMTP_APP_PASSWORD
+# Required Render environment variables:
+#   RESEND_API_KEY
+#   RESEND_FROM_EMAIL
+#
+# RESEND_FROM_EMAIL must be an approved sender on your Resend account.
+# For production delivery to all users, verify a domain you own in Resend.
 
-SYSTEM_SMTP_EMAIL = os.getenv("SYSTEM_SMTP_EMAIL")
-SYSTEM_SMTP_APP_PASSWORD = os.getenv("SYSTEM_SMTP_APP_PASSWORD")
+RESEND_API_KEY = os.getenv("RESEND_API_KEY", "").strip()
+RESEND_FROM_EMAIL = os.getenv("RESEND_FROM_EMAIL", "").strip()
 
-print("SYSTEM EMAIL CONFIGURED:", bool(SYSTEM_SMTP_EMAIL and SYSTEM_SMTP_APP_PASSWORD))
+print("RESEND EMAIL CONFIGURED:", bool(RESEND_API_KEY and RESEND_FROM_EMAIL))
+
+
+
+def send_email_via_resend(
+    to_email: str,
+    subject: str,
+    body: str
+):
+    """Send a plain-text transactional email through Resend's HTTPS API."""
+    if not RESEND_API_KEY:
+        raise RuntimeError("RESEND_API_KEY is not configured on the server.")
+
+    if not RESEND_FROM_EMAIL:
+        raise RuntimeError("RESEND_FROM_EMAIL is not configured on the server.")
+
+    payload = {
+        "from": RESEND_FROM_EMAIL,
+        "to": [to_email],
+        "subject": subject,
+        "text": body
+    }
+
+    request = urllib.request.Request(
+        "https://api.resend.com/emails",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {RESEND_API_KEY}",
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "In-SAI-AI-Recruiter/1.0"
+        },
+        method="POST"
+    )
+
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            response_text = response.read(100_000).decode("utf-8", errors="replace")
+            response_data = json.loads(response_text or "{}")
+
+            if not 200 <= response.status < 300:
+                raise RuntimeError(
+                    f"Resend API returned HTTP {response.status}: {response_text[:2000]}"
+                )
+
+            email_id = response_data.get("id")
+            if not email_id:
+                raise RuntimeError(
+                    f"Resend did not return an email ID: {response_text[:2000]}"
+                )
+
+            return email_id
+
+    except urllib.error.HTTPError as error:
+        error_body = error.read(10_000).decode("utf-8", errors="replace")
+        raise RuntimeError(
+            f"Resend API returned HTTP {error.code}: {error_body[:2000]}"
+        ) from error
+
+    except urllib.error.URLError as error:
+        raise RuntimeError(
+            f"Could not connect to the Resend API: {error.reason}"
+        ) from error
 
 LOGIN_LOCKOUT_MAX_ATTEMPTS = 5
 LOGIN_LOCKOUT_DURATION_SECONDS = 15 * 60  # 15 minutes
@@ -747,7 +809,6 @@ class BulkEmailRequest(BaseModel):
 # =========================================================
 # EMAIL GENERATION MODEL
 # =========================================================
-
 class EmailGenerationRequest(BaseModel):
     candidate_id: int
     email_type: str = "initial_outreach"
@@ -959,12 +1020,12 @@ def forgot_password(
     db: Session = Depends(get_db)
 ):
 
-    if not SYSTEM_SMTP_EMAIL or not SYSTEM_SMTP_APP_PASSWORD:
+    if not RESEND_API_KEY or not RESEND_FROM_EMAIL:
         return {
             "status": "unavailable",
             "message": (
                 "Password reset emails aren't configured on the server yet. "
-                "Set SYSTEM_SMTP_EMAIL and SYSTEM_SMTP_APP_PASSWORD as environment variables."
+                "Set RESEND_API_KEY and RESEND_FROM_EMAIL as environment variables."
             )
         }
 
@@ -1004,16 +1065,14 @@ def forgot_password(
     )
 
     try:
-        send_email_via_smtp(
+        resend_email_id = send_email_via_resend(
             to_email=recruiter.email,
             subject="Reset your In SAI password",
-            body=email_body,
-            from_email=SYSTEM_SMTP_EMAIL,
-            from_app_password=SYSTEM_SMTP_APP_PASSWORD,
-            sender_name="In SAI AI Recruiter"
+            body=email_body
         )
+        print("PASSWORD RESET EMAIL ACCEPTED BY RESEND:", resend_email_id)
     except Exception as error:
-        print("PASSWORD RESET EMAIL ERROR:", repr(error))
+        print("PASSWORD RESET EMAIL ERROR (RESEND):", repr(error))
         # Still return the generic success message -- don't reveal
         # whether the send failed due to a bad address vs a real error.
 
@@ -1236,16 +1295,6 @@ def check_fresher_profile(
 
         except ValueError:
             pass
-
-    # -----------------------------------------------------
-    # STRONG EXPERIENCE WORDS
-    # -----------------------------------------------------
-
-    if any(
-        word in combined_text
-        for word in strong_experience_words
-    ):
-        return False, positive_matches
 
     # -----------------------------------------------------
     # FRESHER MATCH
@@ -1748,7 +1797,6 @@ def recruit(
                 "role": role,
 
                 "skills": skills,
-
                 "experience": request.experience,
 
                 "fresher_match": fresher_match,
@@ -2748,7 +2796,6 @@ def generate_email(
     email_type = _clean_outreach_value(
         request.email_type
     ) or "initial_outreach"
-
     tone = _clean_outreach_value(
         request.tone
     ) or "professional"
@@ -2998,7 +3045,6 @@ Return exactly:
         # =================================================
         # PARSE JSON
         # =================================================
-
         try:
             email_data = json.loads(
                 generated_text
