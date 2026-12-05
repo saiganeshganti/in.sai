@@ -1,6 +1,3 @@
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -826,14 +823,14 @@
 
         .hero-layout {
             display: grid;
-            grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr);
+            grid-template-columns: minmax(0, 1fr);
             align-items: center;
-            gap: clamp(28px, 4.5vw, 64px);
+            gap: 0;
         }
 
         .hero-copy {
             min-width: 0;
-            max-width: 720px;
+            max-width: 900px;
         }
 
         .hero-copy h1 {
@@ -1103,12 +1100,6 @@
                 max-width: none;
             }
 
-            .hero-preview {
-                max-width: 700px;
-                width: 100%;
-                margin: 0 auto;
-            }
-
             .hero-premium .search-guide {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
             }
@@ -1125,19 +1116,6 @@
                 margin: 17px 0 22px;
             }
 
-            .hero-preview {
-                padding: 6px;
-                border-radius: 18px;
-            }
-
-            .preview-window {
-                min-height: 0;
-                border-radius: 14px;
-            }
-
-            .preview-topbar {
-                padding: 11px 12px;
-            }
 
             .preview-content {
                 padding: 16px 13px;
@@ -1175,6 +1153,542 @@
 
             .hero-copy .search-container button {
                 width: 100%;
+            }
+        }
+
+
+        /* =====================================================
+           IN SAI — EMERALD GLASS THEME
+           Visual-only update. Existing markup and JavaScript stay intact.
+        ====================================================== */
+
+        :root {
+            --emerald-950: #03251e;
+            --emerald-900: #06392e;
+            --emerald-700: #087a5b;
+            --emerald-500: #10a879;
+            --glass-fill: rgba(225, 255, 244, 0.075);
+            --glass-border: rgba(180, 255, 222, 0.22);
+        }
+
+        html, body {
+            min-height: 100%;
+            background: #031f1a !important;
+        }
+
+        body {
+            background:
+                radial-gradient(ellipse at 12% 12%, rgba(16, 168, 121, 0.24), transparent 38%),
+                radial-gradient(ellipse at 88% 78%, rgba(5, 113, 82, 0.28), transparent 42%),
+                linear-gradient(135deg, #031f1a 0%, #06372b 48%, #021b17 100%) !important;
+            background-attachment: fixed !important;
+            color: #effff8;
+        }
+
+        .background {
+            position: fixed !important;
+            inset: 0 !important;
+            z-index: 0 !important;
+            overflow: hidden !important;
+            pointer-events: none !important;
+            background:
+                radial-gradient(circle at 18% 22%, rgba(31, 210, 147, 0.13), transparent 28%),
+                radial-gradient(circle at 82% 70%, rgba(0, 130, 91, 0.18), transparent 32%),
+                linear-gradient(130deg, rgba(2, 32, 25, 0.96), rgba(4, 57, 43, 0.92), rgba(2, 29, 24, 0.98)) !important;
+            background-size: 140% 140% !important;
+            animation: emerald-background-drift 22s ease-in-out infinite alternate;
+        }
+
+        .background .orb {
+            opacity: 0.48 !important;
+            filter: blur(70px) !important;
+            background: radial-gradient(circle, rgba(28, 211, 145, 0.72), rgba(4, 126, 88, 0.16) 58%, transparent 74%) !important;
+            animation: emerald-orb-float 18s ease-in-out infinite alternate;
+        }
+
+        .background .orb-two {
+            animation-delay: -8s;
+            animation-duration: 24s;
+            background: radial-gradient(circle, rgba(6, 155, 111, 0.62), rgba(24, 205, 143, 0.12) 58%, transparent 74%) !important;
+        }
+
+        .background .grid {
+            opacity: 0.12 !important;
+            background-image: linear-gradient(rgba(170, 255, 220, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(170, 255, 220, 0.08) 1px, transparent 1px) !important;
+        }
+
+        body > header,
+        body > div:not(.background),
+        main,
+        .navbar,
+        footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* All primary content cards use the same translucent glass surface. */
+        .guide-card,
+        .insight-card,
+        .talent-pool-card,
+        .outreach-card,
+        .talent-pool-empty,
+        .filter,
+        .filter-card,
+        .generated-email,
+        .email-preview,
+        .email-preview-header,
+        .search-container,
+        .talent-pool-count,
+        .navbar,
+        .nav-status,
+        .section-label {
+            background: rgba(210, 255, 237, 0.065) !important;
+            border: 1px solid var(--glass-border) !important;
+            -webkit-backdrop-filter: blur(22px) saturate(145%) !important;
+            backdrop-filter: blur(22px) saturate(145%) !important;
+            box-shadow: 0 12px 38px rgba(0, 12, 8, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+        }
+
+        .guide-card,
+        .insight-card,
+        .talent-pool-card,
+        .outreach-card,
+        .talent-pool-empty {
+            border-radius: 20px !important;
+            transition: transform 260ms ease, border-color 260ms ease, background 260ms ease, box-shadow 260ms ease;
+        }
+
+        .guide-card:hover,
+        .insight-card:hover,
+        .talent-pool-card:hover,
+        .outreach-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(89, 239, 177, 0.42) !important;
+            background: rgba(210, 255, 237, 0.095) !important;
+            box-shadow: 0 18px 44px rgba(0, 16, 10, 0.25), 0 0 24px rgba(16, 168, 121, 0.08) !important;
+        }
+
+        .hero-premium .guide-card {
+            background: rgba(210, 255, 237, 0.065) !important;
+            border-color: var(--glass-border) !important;
+        }
+
+        /* Centre the main statement/quotation area. */
+        .hero-copy .hero-text {
+            max-width: 760px !important;
+            margin: 22px auto 30px !important;
+            text-align: center !important;
+        }
+
+        .hero-copy {
+            text-align: center !important;
+            margin-inline: auto !important;
+        }
+
+        .hero-copy .eyebrow {
+            margin-inline: auto;
+        }
+
+        .hero-copy h1 {
+            margin-inline: auto !important;
+            text-align: center !important;
+        }
+
+        .hero-copy .search-container {
+            margin-inline: auto !important;
+        }
+
+        .hero-copy .search-hint {
+            justify-content: center !important;
+        }
+
+        /* Emerald accents for interactive controls. */
+        #searchButton,
+        #generateEmailButton,
+        .generate-email-button,
+        .remove-talent-button,
+        #copyEmailButton {
+            background: linear-gradient(135deg, #16b982, #087a59) !important;
+            border: 1px solid rgba(183, 255, 224, 0.28) !important;
+            color: #ffffff !important;
+            box-shadow: 0 8px 24px rgba(4, 139, 94, 0.22) !important;
+            transition: transform 220ms ease, filter 220ms ease, box-shadow 220ms ease;
+        }
+
+        #searchButton:hover,
+        #generateEmailButton:hover,
+        .generate-email-button:hover,
+        .remove-talent-button:hover,
+        #copyEmailButton:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+            box-shadow: 0 12px 28px rgba(4, 160, 108, 0.30) !important;
+        }
+
+        .search-hint button {
+            color: #a8f4d2 !important;
+        }
+
+        .hero-copy h1 span,
+        .guide-number,
+        .section-label,
+        .filter-heading h2 {
+            color: #75e8b8;
+        }
+
+        @keyframes emerald-background-drift {
+            0% { background-position: 0% 20%; }
+            50% { background-position: 80% 55%; }
+            100% { background-position: 20% 100%; }
+        }
+
+        @keyframes emerald-orb-float {
+            0% { transform: translate3d(-3%, -2%, 0) scale(0.94); }
+            50% { transform: translate3d(4%, 3%, 0) scale(1.08); }
+            100% { transform: translate3d(-1%, 5%, 0) scale(1); }
+        }
+
+        @media (max-width: 600px) {
+            .hero-copy .hero-text {
+                text-align: center !important;
+                margin: 17px auto 22px !important;
+            }
+            .guide-card,
+            .insight-card,
+            .talent-pool-card,
+            .outreach-card {
+                border-radius: 16px !important;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .background,
+            .background .orb,
+            .background .orb-two {
+                animation: none !important;
+            }
+            .guide-card,
+            .insight-card,
+            .talent-pool-card,
+            .outreach-card,
+            #searchButton,
+            #generateEmailButton,
+            .generate-email-button,
+            .remove-talent-button,
+            #copyEmailButton {
+                transition: none !important;
+            }
+        }
+
+    
+        /* =====================================================
+           IN SAI — BLUE GLASS REFERENCE THEME
+           Visual-only update: keeps the existing page structure and scripts.
+        ====================================================== */
+        :root {
+            --blue-glass-border: rgba(151, 190, 245, 0.25);
+            --blue-glass-fill: rgba(126, 169, 232, 0.10);
+        }
+
+        html, body {
+            min-height: 100%;
+            background: #071a38 !important;
+            color: #f4f8ff !important;
+        }
+
+        body {
+            background:
+                radial-gradient(ellipse at 76% 16%, rgba(57, 112, 190, .35), transparent 42%),
+                radial-gradient(ellipse at 12% 78%, rgba(28, 73, 139, .34), transparent 45%),
+                linear-gradient(125deg, #07172f 0%, #102d59 52%, #081b39 100%) !important;
+            background-attachment: fixed !important;
+        }
+
+        .background {
+            background:
+                radial-gradient(circle at 20% 20%, rgba(83, 145, 230, .18), transparent 30%),
+                radial-gradient(circle at 82% 72%, rgba(45, 101, 185, .22), transparent 34%),
+                linear-gradient(130deg, rgba(5, 20, 45, .97), rgba(20, 54, 104, .92), rgba(7, 25, 54, .98)) !important;
+            background-size: 150% 150% !important;
+            animation: blue-background-drift 24s ease-in-out infinite alternate;
+        }
+
+        .background .orb {
+            opacity: .42 !important;
+            filter: blur(78px) !important;
+            background: radial-gradient(circle, rgba(104, 164, 255, .68), rgba(36, 91, 174, .14) 58%, transparent 74%) !important;
+            animation: blue-orb-float 19s ease-in-out infinite alternate;
+        }
+        .background .orb-two {
+            background: radial-gradient(circle, rgba(55, 115, 210, .62), rgba(92, 151, 237, .12) 58%, transparent 74%) !important;
+            animation-delay: -8s;
+            animation-duration: 25s;
+        }
+        .background .grid {
+            opacity: .10 !important;
+            background-image: linear-gradient(rgba(185, 215, 255, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(185, 215, 255, .08) 1px, transparent 1px) !important;
+        }
+
+        body > header, body > div:not(.background), main, .navbar, footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar, .nav-status, .section-label, .search-container,
+        .guide-card, .insight-card, .talent-pool-card, .outreach-card,
+        .talent-pool-empty, .filter, .filter-card, .generated-email,
+        .email-preview, .email-preview-header, .talent-pool-count {
+            background: rgba(8, 28, 62, .48) !important;
+            border: 1px solid var(--blue-glass-border) !important;
+            -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+            backdrop-filter: blur(22px) saturate(150%) !important;
+            box-shadow: 0 14px 38px rgba(0, 8, 25, .22), inset 0 1px 0 rgba(255,255,255,.07) !important;
+        }
+
+        .hero-premium {
+            text-align: left !important;
+            background: linear-gradient(115deg, rgba(22, 57, 111, .88), rgba(42, 91, 157, .66)) !important;
+            border: 1px solid rgba(147, 190, 247, .26) !important;
+            border-radius: 30px !important;
+            box-shadow: 0 24px 70px rgba(0, 8, 28, .28), inset 0 1px 0 rgba(255,255,255,.08) !important;
+            -webkit-backdrop-filter: blur(24px) saturate(145%) !important;
+            backdrop-filter: blur(24px) saturate(145%) !important;
+        }
+
+        /* Keep the hero quotation/headline left aligned like the reference. */
+        .hero-layout { grid-template-columns: minmax(0, 1fr) !important; }
+        .hero-copy {
+            width: 100% !important;
+            max-width: 920px !important;
+            margin: 0 !important;
+            text-align: left !important;
+        }
+        .hero-copy .eyebrow { margin-left: 0 !important; }
+        .hero-copy h1 {
+            max-width: 780px !important;
+            margin: 0 !important;
+            text-align: left !important;
+            font-size: clamp(42px, 5.1vw, 72px) !important;
+            line-height: 1.08 !important;
+            letter-spacing: -2.7px !important;
+            color: #f6f9ff !important;
+        }
+        .hero-copy .hero-text {
+            max-width: 680px !important;
+            margin: 22px 0 28px !important;
+            text-align: left !important;
+            color: #d5e4fb !important;
+        }
+        .hero-copy .search-container { max-width: 700px !important; margin: 0 !important; }
+        .hero-copy .search-hint { justify-content: flex-start !important; }
+        .hero-copy h1 span, .guide-number, .section-label, .filter-heading h2 {
+            color: #91baff !important;
+        }
+
+        .guide-card, .insight-card, .talent-pool-card, .outreach-card,
+        .talent-pool-empty { border-radius: 20px !important; transition: transform 260ms ease, border-color 260ms ease, background 260ms ease, box-shadow 260ms ease; }
+        .guide-card:hover, .insight-card:hover, .talent-pool-card:hover, .outreach-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(151, 195, 255, .48) !important;
+            background: rgba(38, 78, 137, .42) !important;
+        }
+
+        #searchButton, #generateEmailButton, .generate-email-button,
+        .remove-talent-button, #copyEmailButton {
+            background: linear-gradient(135deg, #559aff, #2864d0) !important;
+            border: 1px solid rgba(191, 218, 255, .35) !important;
+            color: #fff !important;
+            box-shadow: 0 8px 24px rgba(29, 91, 190, .30) !important;
+            transition: transform 220ms ease, filter 220ms ease, box-shadow 220ms ease;
+        }
+        #searchButton:hover, #generateEmailButton:hover, .generate-email-button:hover,
+        .remove-talent-button:hover, #copyEmailButton:hover {
+            transform: translateY(-2px); filter: brightness(1.08);
+            box-shadow: 0 12px 28px rgba(47, 117, 224, .36) !important;
+        }
+        .search-hint button { color: #b6d2ff !important; }
+
+        @keyframes blue-background-drift {
+            0% { background-position: 0% 20%; }
+            50% { background-position: 80% 55%; }
+            100% { background-position: 20% 100%; }
+        }
+        @keyframes blue-orb-float {
+            0% { transform: translate3d(-3%, -2%, 0) scale(.94); }
+            50% { transform: translate3d(4%, 3%, 0) scale(1.08); }
+            100% { transform: translate3d(-1%, 5%, 0) scale(1); }
+        }
+        @media (max-width: 600px) {
+            .hero-copy h1 { font-size: clamp(35px, 9vw, 48px) !important; letter-spacing: -1.5px !important; }
+            .hero-copy .hero-text { text-align: left !important; margin: 17px 0 22px !important; }
+            .guide-card, .insight-card, .talent-pool-card, .outreach-card { border-radius: 16px !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .background, .background .orb, .background .orb-two { animation: none !important; }
+            .guide-card, .insight-card, .talent-pool-card, .outreach-card,
+            #searchButton, #generateEmailButton, .generate-email-button { transition: none !important; }
+        }
+
+
+
+        /* =====================================================
+           FINAL POLISH — TRANSPARENT GLASS, SUBTLE MOTION,
+           SMALL CENTRED HERO TEXT (visual-only; scripts untouched)
+        ====================================================== */
+        :root {
+            --blue-glass-border: rgba(170, 255, 220, 0.20);
+        }
+
+        html, body {
+            background: #031f1a !important;
+            color: #effff8 !important;
+        }
+        body {
+            background:
+                radial-gradient(ellipse at 14% 18%, rgba(16, 168, 121, .20), transparent 40%),
+                radial-gradient(ellipse at 86% 78%, rgba(5, 113, 82, .22), transparent 42%),
+                linear-gradient(135deg, #031f1a 0%, #06372b 50%, #021b17 100%) !important;
+            background-attachment: fixed !important;
+        }
+        .background {
+            background:
+                radial-gradient(circle at 18% 22%, rgba(31, 210, 147, .13), transparent 30%),
+                radial-gradient(circle at 82% 70%, rgba(0, 130, 91, .16), transparent 34%),
+                linear-gradient(130deg, rgba(2, 32, 25, .94), rgba(4, 57, 43, .88), rgba(2, 29, 24, .96)) !important;
+        }
+
+        /* Keep every card visibly glass-like and see-through. */
+        .navbar, .nav-status, .section-label, .search-container,
+        .guide-card, .insight-card, .talent-pool-card, .outreach-card,
+        .talent-pool-empty, .filter, .filter-card, .generated-email,
+        .email-preview, .email-preview-header, .talent-pool-count,
+        .hero-premium, .hero-preview, .preview-window,
+        .preview-topbar, .preview-workflow-item, .preview-footer,
+        .results-action-button, .skill-chip {
+            background: rgba(210, 255, 237, 0.035) !important;
+            border: 1px solid rgba(180, 255, 222, 0.18) !important;
+            -webkit-backdrop-filter: blur(20px) saturate(135%) !important;
+            backdrop-filter: blur(20px) saturate(135%) !important;
+            box-shadow: 0 10px 32px rgba(0, 12, 8, .13),
+                        inset 0 1px 0 rgba(255,255,255,.045) !important;
+        }
+        .hero-premium {
+            text-align: center !important;
+            border-radius: 26px !important;
+        }
+        .guide-card, .insight-card, .talent-pool-card,
+        .outreach-card, .talent-pool-empty, .filter,
+        .preview-workflow-item, .preview-footer {
+            border-radius: 17px !important;
+            transition: transform .35s ease, border-color .35s ease,
+                        background .35s ease, box-shadow .35s ease !important;
+        }
+        .guide-card:hover, .insight-card:hover, .talent-pool-card:hover,
+        .outreach-card:hover, .preview-workflow-item:hover {
+            transform: translateY(-4px) !important;
+            background: rgba(210, 255, 237, .075) !important;
+            border-color: rgba(89, 239, 177, .38) !important;
+            box-shadow: 0 16px 38px rgba(0, 16, 10, .20),
+                        0 0 22px rgba(16, 168, 121, .07) !important;
+        }
+
+        /* Smaller, centred hero copy; no oversized headline. */
+        .hero-copy {
+            width: 100% !important;
+            max-width: 850px !important;
+            margin: 0 auto !important;
+            text-align: center !important;
+        }
+        .hero-copy .eyebrow { margin: 0 auto 16px !important; }
+        .hero-copy h1 {
+            max-width: 700px !important;
+            margin: 0 auto !important;
+            text-align: center !important;
+            font-size: clamp(28px, 3.1vw, 40px) !important;
+            line-height: 1.18 !important;
+            letter-spacing: -1.1px !important;
+            color: #f2fff8 !important;
+        }
+        .hero-copy .hero-text {
+            max-width: 620px !important;
+            margin: 14px auto 22px !important;
+            text-align: center !important;
+            font-size: 14px !important;
+            line-height: 1.65 !important;
+            color: rgba(230, 255, 243, .78) !important;
+        }
+        .hero-copy .search-container { margin: 0 auto !important; }
+        .hero-copy .search-hint { justify-content: center !important; }
+        .hero-copy h1 span, .guide-number, .section-label,
+        .filter-heading h2 { color: #75e8b8 !important; }
+
+        /* Gentle entrance and floating ambient light. */
+        .hero-copy { animation: insai-soft-enter .8s ease both; }
+        .search-guide .guide-card { animation: insai-soft-enter .7s ease both; }
+        .search-guide .guide-card:nth-child(2) { animation-delay: .10s; }
+        .search-guide .guide-card:nth-child(3) { animation-delay: .20s; }
+        .background .orb { animation: emerald-orb-float 19s ease-in-out infinite alternate !important; }
+        .background .orb-two { animation-delay: -8s !important; }
+        @keyframes insai-soft-enter {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        #searchButton, #generateEmailButton, .generate-email-button,
+        .remove-talent-button, #copyEmailButton {
+            background: linear-gradient(135deg, #16b982, #087a59) !important;
+            border: 1px solid rgba(183, 255, 224, .25) !important;
+            color: #fff !important;
+            transition: transform .25s ease, filter .25s ease !important;
+        }
+        #searchButton:hover, #generateEmailButton:hover,
+        .generate-email-button:hover, .remove-talent-button:hover,
+        #copyEmailButton:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+        @media (max-width: 600px) {
+            .hero-copy h1 { font-size: clamp(26px, 7vw, 34px) !important; }
+            .hero-copy .hero-text { font-size: 13px !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* Compact header: reduce empty logo area while keeping the mark prominent. */
+        .navbar {
+            padding-top: 8px !important;
+            padding-bottom: 8px !important;
+            min-height: 76px !important;
+            align-items: center !important;
+        }
+        .navbar .logo {
+            min-width: 0 !important;
+            width: 250px !important;
+            height: 76px !important;
+            display: flex !important;
+            align-items: center !important;
+            flex: 0 0 250px !important;
+        }
+        .navbar .in-sai-logo {
+            width: 250px !important;
+            height: 76px !important;
+            max-height: 76px !important;
+            object-fit: contain !important;
+            object-position: left center !important;
+        }
+        @media (max-width: 600px) {
+            .navbar .logo {
+                width: 170px !important;
+                height: 54px !important;
+                flex-basis: 170px !important;
+            }
+            .navbar .in-sai-logo {
+                width: 170px !important;
+                height: 54px !important;
+                max-height: 54px !important;
             }
         }
 
@@ -1346,83 +1860,6 @@
 
                     </div>
 
-                    <!-- Visual preview only: it does not display invented candidate data. -->
-                    <div class="hero-preview" aria-label="Preview of the InSAI talent discovery workflow">
-
-                        <div class="preview-window">
-
-                            <div class="preview-topbar">
-                                <div class="preview-brand">
-                                    <span class="preview-brand-mark">✳</span>
-                                    <span>InSAI</span>
-                                </div>
-
-                                <span class="preview-status">
-                                    <span class="preview-status-dot"></span>
-                                    Talent workspace
-                                </span>
-                            </div>
-
-                            <div class="preview-content">
-
-                                <div class="preview-kicker">RECRUITER WORKSPACE</div>
-
-                                <h2>Talent discovery</h2>
-
-                                <p class="preview-description">
-                                    Move from a search idea to a meaningful candidate conversation.
-                                </p>
-
-                                <div class="preview-search">
-                                    <span class="preview-search-icon">⌕</span>
-                                    <span>Role · Skills · Experience · Location</span>
-                                    <span class="preview-search-action">Search</span>
-                                </div>
-
-                                <div class="preview-workflow">
-
-                                    <div class="preview-workflow-item">
-                                        <span class="preview-step-number">01</span>
-                                        <div>
-                                            <strong>Discover candidates</strong>
-                                            <small>Search public profiles using your criteria</small>
-                                        </div>
-                                        <span class="preview-step-icon">⌕</span>
-                                    </div>
-
-                                    <div class="preview-workflow-item">
-                                        <span class="preview-step-number">02</span>
-                                        <div>
-                                            <strong>Review and save</strong>
-                                            <small>Keep relevant profiles in your Talent Pool</small>
-                                        </div>
-                                        <span class="preview-step-icon">♡</span>
-                                    </div>
-
-                                    <div class="preview-workflow-item">
-                                        <span class="preview-step-number">03</span>
-                                        <div>
-                                            <strong>Start outreach</strong>
-                                            <small>Prepare a personalized recruitment email</small>
-                                        </div>
-                                        <span class="preview-step-icon">↗</span>
-                                    </div>
-
-                                </div>
-
-                                <div class="preview-footer">
-                                    <span class="preview-footer-mark">✦</span>
-                                    <div>
-                                        <strong>One connected workflow</strong>
-                                        <small>Search · Talent Pool · Outreach</small>
-                                    </div>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
 
                 </div>
 
