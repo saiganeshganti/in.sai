@@ -6382,3 +6382,88 @@ a:not(.navbar a):not(.auth-card a) {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* =========================================================
+   IN SAI BRAND PLACEMENT — MATCH THE REFERENCE UI
+   Keep the existing logo artwork; show it compactly at the
+   far left of the blue navigation bar (not oversized).
+========================================================= */
+
+.navbar .logo {
+    min-width: 0 !important;
+    width: auto !important;
+    height: 100% !important;
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    margin: 0 !important;
+}
+
+.navbar .logo img,
+.navbar .logo > img,
+.navbar .logo .in-sai-logo {
+    display: block !important;
+    width: 178px !important;
+    height: 56px !important;
+    min-width: 0 !important;
+    max-width: 178px !important;
+    max-height: 56px !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+    margin: 0 !important;
+}
+
+/* The login page keeps the same original logo, aligned to the
+   left edge of the sign-in card like the reference header. */
+.auth-brand {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    text-align: left !important;
+}
+
+.auth-brand img {
+    display: block !important;
+    width: 178px !important;
+    height: 56px !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+    margin: 0 !important;
+}
+
+@media (max-width: 900px) {
+    .navbar .logo img,
+    .navbar .logo > img,
+    .navbar .logo .in-sai-logo {
+        width: 164px !important;
+        height: 52px !important;
+        max-width: 164px !important;
+        max-height: 52px !important;
+        object-position: left center !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar .logo {
+        width: 100% !important;
+        justify-content: flex-start !important;
+    }
+
+    .navbar .logo img,
+    .navbar .logo > img,
+    .navbar .logo .in-sai-logo {
+        width: 150px !important;
+        height: 48px !important;
+        max-width: 150px !important;
+        max-height: 48px !important;
+        object-position: left center !important;
+    }
+
+    .auth-brand img {
+        width: 158px !important;
+        height: 50px !important;
+        object-position: left center !important;
+    }
+}
