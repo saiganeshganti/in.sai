@@ -23,9 +23,8 @@ body{cursor:default;color:#e8f3ed}
 .auth-field input.invalid{border-color:rgba(255,119,135,.85);box-shadow:0 0 0 3px rgba(255,95,115,.1)}
 .password-wrap{position:relative}
 .password-wrap input{padding-right:48px!important}
-.toggle-pass{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:none;border:none;color:#b7d1c0;opacity:.85;cursor:pointer;border-radius:8px}
-.toggle-pass:hover{opacity:1;background:transparent;color:#83e0b0}
-.toggle-pass:focus-visible{opacity:1;background:transparent;color:#83e0b0;outline:1px solid rgba(131,224,176,.45);outline-offset:2px}
+.toggle-pass{background:transparent!important;background-color:transparent!important;box-shadow:none!important;filter:none!important;position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:none;border:none;color:#b7d1c0;opacity:.85;cursor:pointer;border-radius:8px}
+.toggle-pass:hover,.toggle-pass:focus,.toggle-pass:focus-visible,.toggle-pass:active{opacity:.85!important;background:transparent!important;background-color:transparent!important;color:#b7d1c0!important;box-shadow:none!important;filter:none!important;outline:none!important}
 .toggle-pass svg{width:20px;height:20px}
 .field-error{margin-top:6px;font-size:13px;color:#ff9aa7;min-height:0}
 .rules{list-style:none;margin:10px 0 0;padding:0;font-size:13px;color:#b8cfc0}
@@ -36,9 +35,8 @@ body{cursor:default;color:#e8f3ed}
 .row-between{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-4px 0 14px;font-size:14px;color:#c6d9cc}
 .remember{display:flex;align-items:center;gap:8px;cursor:pointer}
 .remember input{width:16px;height:16px;cursor:pointer;accent-color:#39b979}
-.link-button{background:none;border:none;text-decoration:underline;cursor:pointer;font:inherit;color:#82d6a7;padding:0}
-.link-button:hover{color:#a5e9bf;background:transparent;text-decoration:underline}
-.link-button:focus-visible{color:#a5e9bf;background:transparent;outline:1px solid rgba(131,224,176,.45);outline-offset:3px;border-radius:2px}
+.link-button{background:transparent!important;background-color:transparent!important;box-shadow:none!important;filter:none!important;border:none;text-decoration:underline;cursor:pointer;font:inherit;color:#82d6a7;padding:0}
+.link-button:hover,.link-button:focus,.link-button:focus-visible,.link-button:active{color:#82d6a7!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;filter:none!important;outline:none!important;text-decoration:underline}
 .auth-submit{width:100%;padding:15px 18px;border:1px solid rgba(145,226,177,.24);border-radius:12px;background:linear-gradient(100deg,#16764c,#31a86c);color:#fff;font-weight:700;font-size:16px;cursor:pointer;margin-top:6px;box-shadow:0 9px 24px rgba(18,112,69,.26);transition:transform .2s,filter .2s,box-shadow .2s}
 .auth-submit:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 12px 28px rgba(18,112,69,.36)}
 .auth-submit:disabled{opacity:.6;cursor:default;transform:none}
