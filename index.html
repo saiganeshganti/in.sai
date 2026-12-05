@@ -1,3 +1,6 @@
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -810,6 +813,371 @@
 
         }
 
+
+
+        /* =====================================================
+           IN SAI — PREMIUM BLUE HOMEPAGE HERO LAYOUT
+           Visual-only rules; existing JavaScript IDs remain.
+        ====================================================== */
+
+        .hero-premium {
+            text-align: left !important;
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr);
+            align-items: center;
+            gap: clamp(28px, 4.5vw, 64px);
+        }
+
+        .hero-copy {
+            min-width: 0;
+            max-width: 720px;
+        }
+
+        .hero-copy h1 {
+            max-width: 720px !important;
+            margin: 0 !important;
+            text-align: left;
+            font-size: clamp(39px, 4.7vw, 66px);
+            line-height: 1.04;
+            letter-spacing: -2.6px;
+        }
+
+        .hero-copy .hero-text {
+            max-width: 610px;
+            margin: 22px 0 28px;
+            text-align: left;
+        }
+
+        .hero-copy .search-container {
+            width: 100%;
+            max-width: 690px;
+            margin: 0;
+        }
+
+        .hero-copy .search-hint {
+            justify-content: flex-start;
+        }
+
+        .hero-preview {
+            min-width: 0;
+            padding: 10px;
+            border: 1px solid rgba(177, 211, 255, 0.34);
+            border-radius: 25px;
+            background: linear-gradient(145deg, rgba(3, 12, 31, 0.98), rgba(13, 38, 83, 0.96));
+            box-shadow:
+                0 24px 60px rgba(0, 8, 28, 0.36),
+                inset 0 1px rgba(255, 255, 255, 0.08);
+        }
+
+        .preview-window {
+            overflow: hidden;
+            min-height: 390px;
+            border: 1px solid rgba(157, 197, 255, 0.22);
+            border-radius: 18px;
+            background:
+                radial-gradient(circle at 88% 0%, rgba(87, 151, 255, 0.25), transparent 34%),
+                linear-gradient(145deg, #102b5b, #081a3b 70%);
+        }
+
+        .preview-topbar {
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 18px;
+            border-bottom: 1px solid rgba(186, 214, 255, 0.13);
+            background: rgba(4, 17, 43, 0.34);
+        }
+
+        .preview-brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #f2f7ff;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+        }
+
+        .preview-brand-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 31px;
+            height: 31px;
+            border: 1px solid rgba(191, 218, 255, 0.27);
+            border-radius: 10px;
+            color: #c1ddff;
+            background: rgba(70, 133, 231, 0.24);
+            font-size: 19px;
+        }
+
+        .preview-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #c4d8f7;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .preview-status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #65dfbd;
+            box-shadow: 0 0 10px rgba(101, 223, 189, 0.55);
+        }
+
+        .preview-content {
+            padding: clamp(18px, 2.2vw, 28px);
+        }
+
+        .preview-kicker {
+            margin-bottom: 10px;
+            color: #91bcfa;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.7px;
+        }
+
+        .preview-content h2 {
+            margin: 0;
+            color: #f4f8ff;
+            font-size: clamp(22px, 2.3vw, 30px);
+            line-height: 1.15;
+            letter-spacing: -0.7px;
+        }
+
+        .preview-description {
+            max-width: 420px;
+            margin: 9px 0 20px;
+            color: #b7cbed;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .preview-search {
+            min-height: 46px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 8px 7px 12px;
+            border: 1px solid rgba(176, 208, 255, 0.24);
+            border-radius: 12px;
+            color: #b8cceb;
+            background: rgba(3, 16, 41, 0.58);
+            font-size: 10px;
+        }
+
+        .preview-search-icon {
+            color: #9fc8ff;
+            font-size: 19px;
+        }
+
+        .preview-search-action {
+            margin-left: auto;
+            padding: 8px 12px;
+            border-radius: 9px;
+            color: #ffffff;
+            background: linear-gradient(135deg, #559aff, #2864d0);
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .preview-workflow {
+            display: grid;
+            gap: 9px;
+            margin-top: 17px;
+        }
+
+        .preview-workflow-item {
+            display: grid;
+            grid-template-columns: 30px minmax(0, 1fr) 32px;
+            align-items: center;
+            gap: 11px;
+            min-height: 64px;
+            padding: 10px 12px;
+            border: 1px solid rgba(161, 197, 250, 0.16);
+            border-radius: 12px;
+            background: rgba(10, 30, 66, 0.70);
+        }
+
+        .preview-step-number {
+            color: #8ebaff;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .preview-workflow-item strong,
+        .preview-footer strong {
+            display: block;
+            color: #eff6ff;
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .preview-workflow-item small,
+        .preview-footer small {
+            display: block;
+            margin-top: 4px;
+            color: #a8c0e3;
+            font-size: 9px;
+            line-height: 1.4;
+        }
+
+        .preview-step-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border: 1px solid rgba(145, 190, 255, 0.19);
+            border-radius: 9px;
+            color: #a9ceff;
+            background: rgba(72, 131, 219, 0.17);
+            font-size: 16px;
+        }
+
+        .preview-footer {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-top: 15px;
+            padding: 13px 14px;
+            border: 1px solid rgba(115, 177, 255, 0.18);
+            border-radius: 12px;
+            background: linear-gradient(105deg, rgba(48, 105, 192, 0.26), rgba(15, 42, 89, 0.28));
+        }
+
+        .preview-footer-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 31px;
+            height: 31px;
+            flex: 0 0 31px;
+            border-radius: 10px;
+            color: #ffffff;
+            background: linear-gradient(135deg, #559aff, #2864d0);
+        }
+
+        .hero-premium .search-guide {
+            max-width: none;
+            margin: 34px 0 0;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .hero-premium .guide-card {
+            border: 1px solid rgba(177, 211, 255, 0.17);
+            background: rgba(5, 19, 46, 0.34);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+        }
+
+        .hero-premium .guide-number {
+            color: #9fc8ff;
+            opacity: 1;
+        }
+
+        .hero-premium .guide-card strong {
+            color: #f0f6ff;
+        }
+
+        .hero-premium .guide-card p {
+            color: #bfd1ec;
+            opacity: 1;
+        }
+
+        @media (max-width: 900px) {
+            .hero-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .hero-copy {
+                max-width: none;
+            }
+
+            .hero-preview {
+                max-width: 700px;
+                width: 100%;
+                margin: 0 auto;
+            }
+
+            .hero-premium .search-guide {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-copy h1 {
+                font-size: clamp(34px, 9vw, 46px) !important;
+                letter-spacing: -1.4px !important;
+                line-height: 1.08 !important;
+            }
+
+            .hero-copy .hero-text {
+                margin: 17px 0 22px;
+            }
+
+            .hero-preview {
+                padding: 6px;
+                border-radius: 18px;
+            }
+
+            .preview-window {
+                min-height: 0;
+                border-radius: 14px;
+            }
+
+            .preview-topbar {
+                padding: 11px 12px;
+            }
+
+            .preview-content {
+                padding: 16px 13px;
+            }
+
+            .preview-status {
+                font-size: 9px;
+            }
+
+            .preview-workflow-item {
+                grid-template-columns: 25px minmax(0, 1fr) 28px;
+                gap: 8px;
+                padding: 9px;
+            }
+
+            .preview-workflow-item small {
+                font-size: 8px;
+            }
+
+            .hero-premium .search-guide {
+                grid-template-columns: 1fr;
+                margin-top: 22px;
+            }
+
+            .hero-copy .search-container {
+                min-height: 0;
+                height: auto;
+                flex-wrap: wrap;
+            }
+
+            .hero-copy .search-container input {
+                min-width: 0;
+                flex: 1 1 70%;
+            }
+
+            .hero-copy .search-container button {
+                width: 100%;
+            }
+        }
+
     </style>
 
 </head>
@@ -908,166 +1276,175 @@
                  HERO
             ================================================== -->
 
-            <section class="hero">
+            <section class="hero hero-premium">
 
-                <div class="eyebrow">
+                <div class="hero-layout">
 
-                    <span>✦</span>
+                    <div class="hero-copy">
 
-                    TALENT DISCOVERY
+                        <div class="eyebrow">
+                            <span>✦</span>
+                            AI-POWERED TALENT DISCOVERY
+                        </div>
 
-                </div>
+                        <h1>
+                            Find the right talent.
+                            <span>Start with a smarter search.</span>
+                        </h1>
 
+                        <p class="hero-text">
+                            Discover candidate profiles by role, skills, experience and location.
+                            Review relevant people, save promising profiles and reach out directly.
+                        </p>
 
-                <h1>
+                        <!-- MAIN SEARCH: IDs are required by app.js -->
+                        <div class="search-container">
 
-                    Find the right people.
+                            <div class="search-icon">⌕</div>
 
-                    <span>
-                        Build stronger teams.
-                    </span>
+                            <input
+                                id="searchInput"
+                                type="text"
+                                placeholder="Try: Finance freshers in Hyderabad with Excel and Tally"
+                                aria-label="Search candidates by role, skills, experience or location"
+                            >
 
-                </h1>
+                            <button
+                                id="searchButton"
+                                type="button"
+                            >
+                                <span>Find Talent</span>
+                                <span>✦</span>
+                            </button>
 
+                        </div>
 
-                <p class="hero-text">
+                        <div class="search-hint">
+                            <span>Try:</span>
 
-                    Search for candidates by role, skills,
-                    experience, and location — simply and quickly.
+                            <button
+                                type="button"
+                                onclick="quickSearch('Financial Analyst with Excel in Hyderabad')"
+                            >
+                                Finance + Excel + Hyderabad
+                            </button>
 
-                </p>
+                            <button
+                                type="button"
+                                onclick="quickSearch('HR Executive in Bangalore')"
+                            >
+                                HR + Bangalore
+                            </button>
 
+                            <button
+                                type="button"
+                                onclick="quickSearch('Marketing Intern')"
+                            >
+                                Marketing Intern
+                            </button>
+                        </div>
 
-                <!-- =================================================
-                     MAIN SEARCH
-                ================================================== -->
-
-                <div class="search-container">
-
-                    <div class="search-icon">
-                        ⌕
                     </div>
 
+                    <!-- Visual preview only: it does not display invented candidate data. -->
+                    <div class="hero-preview" aria-label="Preview of the InSAI talent discovery workflow">
 
-                    <input
-                        id="searchInput"
-                        type="text"
-                        placeholder="Try: Finance freshers in Hyderabad with Excel and Tally"
-                    >
+                        <div class="preview-window">
 
+                            <div class="preview-topbar">
+                                <div class="preview-brand">
+                                    <span class="preview-brand-mark">✳</span>
+                                    <span>InSAI</span>
+                                </div>
 
-                    <button
-                        id="searchButton"
-                        type="button"
-                    >
+                                <span class="preview-status">
+                                    <span class="preview-status-dot"></span>
+                                    Talent workspace
+                                </span>
+                            </div>
 
-                        <span>
-                            Find Talent
-                        </span>
+                            <div class="preview-content">
 
-                        <span>
-                            ✦
-                        </span>
+                                <div class="preview-kicker">RECRUITER WORKSPACE</div>
 
-                    </button>
+                                <h2>Talent discovery</h2>
+
+                                <p class="preview-description">
+                                    Move from a search idea to a meaningful candidate conversation.
+                                </p>
+
+                                <div class="preview-search">
+                                    <span class="preview-search-icon">⌕</span>
+                                    <span>Role · Skills · Experience · Location</span>
+                                    <span class="preview-search-action">Search</span>
+                                </div>
+
+                                <div class="preview-workflow">
+
+                                    <div class="preview-workflow-item">
+                                        <span class="preview-step-number">01</span>
+                                        <div>
+                                            <strong>Discover candidates</strong>
+                                            <small>Search public profiles using your criteria</small>
+                                        </div>
+                                        <span class="preview-step-icon">⌕</span>
+                                    </div>
+
+                                    <div class="preview-workflow-item">
+                                        <span class="preview-step-number">02</span>
+                                        <div>
+                                            <strong>Review and save</strong>
+                                            <small>Keep relevant profiles in your Talent Pool</small>
+                                        </div>
+                                        <span class="preview-step-icon">♡</span>
+                                    </div>
+
+                                    <div class="preview-workflow-item">
+                                        <span class="preview-step-number">03</span>
+                                        <div>
+                                            <strong>Start outreach</strong>
+                                            <small>Prepare a personalized recruitment email</small>
+                                        </div>
+                                        <span class="preview-step-icon">↗</span>
+                                    </div>
+
+                                </div>
+
+                                <div class="preview-footer">
+                                    <span class="preview-footer-mark">✦</span>
+                                    <div>
+                                        <strong>One connected workflow</strong>
+                                        <small>Search · Talent Pool · Outreach</small>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
 
                 </div>
 
-
-                <!-- =================================================
-                     SEARCH HINTS
-                ================================================== -->
-
-                <div class="search-hint">
-
-                    <span>
-                        Try:
-                    </span>
-
-
-                    <button
-                        type="button"
-                        onclick="quickSearch('Financial Analyst with Excel in Hyderabad')"
-                    >
-                        Finance + Excel + Hyderabad
-                    </button>
-
-
-                    <button
-                        type="button"
-                        onclick="quickSearch('HR Executive in Bangalore')"
-                    >
-                        HR + Bangalore
-                    </button>
-
-
-                    <button
-                        type="button"
-                        onclick="quickSearch('Marketing Intern')"
-                    >
-                        Marketing Intern
-                    </button>
-
-                </div>
-
-
-                <!-- =================================================
-                     SIMPLE 3-STEP GUIDE
-                ================================================== -->
-
+                <!-- Simple guide retained as part of the existing search experience. -->
                 <div class="search-guide">
 
                     <div class="guide-card">
-
-                        <div class="guide-number">
-                            01
-                        </div>
-
-                        <strong>
-                            Describe your need
-                        </strong>
-
-                        <p>
-                            Enter a role, skill, experience level,
-                            or location.
-                        </p>
-
+                        <div class="guide-number">01</div>
+                        <strong>Describe your need</strong>
+                        <p>Enter a role, skill, experience level or location.</p>
                     </div>
 
-
                     <div class="guide-card">
-
-                        <div class="guide-number">
-                            02
-                        </div>
-
-                        <strong>
-                            Review candidates
-                        </strong>
-
-                        <p>
-                            Explore relevant profiles and choose
-                            the people you want to keep.
-                        </p>
-
+                        <div class="guide-number">02</div>
+                        <strong>Review candidates</strong>
+                        <p>Explore relevant profiles and choose the people you want to keep.</p>
                     </div>
 
-
                     <div class="guide-card">
-
-                        <div class="guide-number">
-                            03
-                        </div>
-
-                        <strong>
-                            Take action
-                        </strong>
-
-                        <p>
-                            Save candidates to your Talent Pool
-                            and reach out when ready.
-                        </p>
-
+                        <div class="guide-number">03</div>
+                        <strong>Take action</strong>
+                        <p>Save candidates to your Talent Pool and reach out when ready.</p>
                     </div>
 
                 </div>
@@ -2013,7 +2390,7 @@
     <div style="margin-top: 20px; font-size: 26px; font-weight: 800;">
         Contact Us:
         <a href="mailto:insaisupport@gmail.com"
-           style="color: #9B2638; text-decoration: underline;">
+           style="color: #9FC8FF; text-decoration: underline;">
             ✉ insaisupport@gmail.com
         </a>
     </div>
