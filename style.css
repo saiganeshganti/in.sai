@@ -6467,3 +6467,389 @@ a:not(.navbar a):not(.auth-card a) {
         object-position: left center !important;
     }
 }
+
+
+
+/* =========================================================
+   INSAI — DARK FOREST GLASS THEME
+   Adapted from the supplied GlassDash visual reference.
+   Existing markup, class names and JavaScript hooks retained.
+========================================================= */
+
+:root {
+    --bg: #071a14 !important;
+    --bg-soft: #0b2119 !important;
+    --bg-deep: #06130f !important;
+    --bg-surface: #10291f !important;
+    --bg-surface-2: #163328 !important;
+
+    --card: rgba(23, 55, 43, 0.62) !important;
+    --card-soft: rgba(28, 64, 50, 0.58) !important;
+    --card-warm: rgba(34, 72, 56, 0.52) !important;
+
+    --text-dark: #f3fbf6 !important;
+    --text: #dcebe2 !important;
+    --text-soft: #b1c9bb !important;
+    --muted: #8ca99a !important;
+    --muted-light: #718b7d !important;
+
+    --primary: #27a77b !important;
+    --primary-dark: #187b5a !important;
+    --primary-deep: #10513e !important;
+    --primary-light: #63d5a9 !important;
+
+    --green: #35c995 !important;
+    --green-dark: #198b66 !important;
+    --green-soft: #123c2d !important;
+
+    --border: rgba(178, 225, 199, 0.13) !important;
+    --border-light: rgba(178, 225, 199, 0.09) !important;
+    --border-maroon: rgba(75, 190, 143, 0.34) !important;
+
+    --shadow-sm: 0 6px 18px rgba(0, 10, 7, 0.20) !important;
+    --shadow: 0 14px 36px rgba(0, 10, 7, 0.28) !important;
+    --shadow-lg: 0 24px 65px rgba(0, 10, 7, 0.38) !important;
+}
+
+html {
+    background: #071a14 !important;
+}
+
+body {
+    color: #dcebe2 !important;
+    background:
+        radial-gradient(ellipse at 10% 8%, rgba(37, 167, 123, 0.22), transparent 34%),
+        radial-gradient(ellipse at 90% 14%, rgba(93, 161, 117, 0.15), transparent 31%),
+        radial-gradient(ellipse at 52% 100%, rgba(26, 104, 73, 0.17), transparent 42%),
+        linear-gradient(135deg, #071a14 0%, #0b2119 52%, #102b20 100%) !important;
+    background-attachment: fixed !important;
+}
+
+/* Ambient lighting */
+.background .grid {
+    opacity: 0.12 !important;
+    background-image:
+        linear-gradient(rgba(202, 239, 219, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(202, 239, 219, 0.045) 1px, transparent 1px) !important;
+}
+.background .orb-one {
+    background: #29b985 !important;
+    opacity: 0.15 !important;
+}
+.background .orb-two {
+    background: #a3bd79 !important;
+    opacity: 0.10 !important;
+}
+
+/* Compact header; logo sits neatly at the left */
+.navbar {
+    width: calc(100% - 48px) !important;
+    max-width: 1500px !important;
+    min-height: 82px !important;
+    height: auto !important;
+    margin: 14px auto 22px !important;
+    padding: 10px 22px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 18px !important;
+    border: 1px solid rgba(177, 224, 198, 0.14) !important;
+    border-radius: 18px !important;
+    background: linear-gradient(110deg, rgba(10, 34, 25, 0.88), rgba(22, 55, 41, 0.72)) !important;
+    box-shadow: 0 14px 38px rgba(0, 12, 8, 0.25), inset 0 1px rgba(255,255,255,0.045) !important;
+    -webkit-backdrop-filter: blur(22px) !important;
+    backdrop-filter: blur(22px) !important;
+}
+
+.navbar .logo {
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    margin: 0 !important;
+}
+
+/* Keep the original InSAI logo artwork, with a balanced dashboard-header size */
+.navbar .logo img,
+.navbar .logo > img,
+.navbar .logo .in-sai-logo {
+    display: block !important;
+    width: 184px !important;
+    height: 58px !important;
+    max-width: 184px !important;
+    max-height: 58px !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+    margin: 0 !important;
+}
+
+.navbar nav {
+    position: static !important;
+    left: auto !important;
+    transform: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    margin: 0 auto !important;
+}
+
+.navbar nav a {
+    min-height: 42px !important;
+    padding: 10px 15px !important;
+    border: 1px solid transparent !important;
+    border-radius: 11px !important;
+    color: #b7cec0 !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+}
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: #f5fff8 !important;
+    border-color: rgba(84, 197, 147, 0.25) !important;
+    background: linear-gradient(135deg, rgba(40, 160, 115, 0.22), rgba(77, 151, 108, 0.12)) !important;
+    box-shadow: inset 0 1px rgba(255,255,255,0.05), 0 5px 18px rgba(0, 15, 9, 0.15) !important;
+}
+.navbar nav a.active::after {
+    background: #54d5a2 !important;
+}
+.navbar .nav-status {
+    flex-shrink: 0 !important;
+    color: #65d9ad !important;
+    border: 1px solid rgba(75, 207, 151, 0.24) !important;
+    background: rgba(28, 133, 91, 0.13) !important;
+}
+
+/* Glass panels and cards */
+.category,
+.candidate-card,
+.talent-pool-card,
+.filters-section,
+.loading,
+.empty-state,
+.search-container,
+.outreach-card,
+.email-preview,
+.github-panel,
+.subcategory-panel.open {
+    border-color: rgba(180, 225, 200, 0.13) !important;
+    background: linear-gradient(135deg, rgba(28, 66, 49, 0.66), rgba(13, 39, 28, 0.72)) !important;
+    box-shadow: 0 10px 28px rgba(0, 12, 7, 0.20), inset 0 1px rgba(255,255,255,0.035) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+    backdrop-filter: blur(18px) !important;
+}
+.category:hover,
+.candidate-card:hover,
+.talent-pool-card:hover {
+    border-color: rgba(84, 197, 147, 0.34) !important;
+    background: linear-gradient(135deg, rgba(34, 83, 60, 0.76), rgba(16, 48, 34, 0.82)) !important;
+}
+.category.selected {
+    border-color: rgba(83, 210, 154, 0.48) !important;
+    background: linear-gradient(135deg, rgba(32, 103, 72, 0.55), rgba(18, 57, 40, 0.78)) !important;
+}
+
+/* Main hero, search and typography */
+.hero {
+    border-color: rgba(178, 225, 199, 0.14) !important;
+    background:
+        radial-gradient(circle at 82% 12%, rgba(81, 174, 126, 0.18), transparent 34%),
+        linear-gradient(120deg, rgba(17, 54, 39, 0.84), rgba(11, 39, 28, 0.88) 55%, rgba(26, 75, 51, 0.72)) !important;
+    box-shadow: 0 22px 58px rgba(0, 12, 7, 0.24), inset 0 1px rgba(255,255,255,0.05) !important;
+}
+.hero h1,
+.talent-pool-header h1,
+.section-header h2,
+.results-header h2 {
+    color: #f2faf5 !important;
+}
+.hero h1 span {
+    background: linear-gradient(100deg, #d8f5e4, #6ed5a5, #a9e4bd) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+}
+.hero-text,
+.talent-pool-header p {
+    color: #b1c9bb !important;
+}
+.search-container {
+    background: rgba(8, 30, 21, 0.76) !important;
+}
+.search-container input {
+    color: #effaf3 !important;
+    caret-color: #55d6a1 !important;
+}
+.search-container input::placeholder {
+    color: #819c8c !important;
+}
+.search-container button,
+.add-talent-button,
+body .auth-card button,
+body .auth-card .auth-submit {
+    border-color: rgba(77, 199, 145, 0.32) !important;
+    background: linear-gradient(135deg, #27a77b, #176d50) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 22px rgba(20, 130, 88, 0.22) !important;
+}
+.search-container button:hover,
+.add-talent-button:hover {
+    background: linear-gradient(135deg, #35bd8d, #1a805d) !important;
+}
+
+/* Form controls */
+.filter select,
+.filter input,
+.subcategory-list button {
+    border-color: rgba(175, 219, 193, 0.15) !important;
+    background: rgba(8, 30, 21, 0.72) !important;
+    color: #dcebe2 !important;
+}
+.filter select:focus,
+.filter input:focus {
+    border-color: rgba(80, 204, 148, 0.58) !important;
+    box-shadow: 0 0 0 3px rgba(42, 171, 119, 0.12) !important;
+}
+.filter select option {
+    background: #10291f !important;
+    color: #effaf3 !important;
+}
+.checkbox input {
+    accent-color: #35c995 !important;
+}
+
+/* Status and AI accents */
+.section-label,
+.search-icon,
+.category-icon,
+.location-icon,
+.live-label,
+.match,
+.github-verify-button,
+.github-match-username {
+    color: #62d4a4 !important;
+}
+.category-icon,
+.location-icon {
+    background: rgba(48, 174, 123, 0.14) !important;
+}
+.status-dot {
+    background: #35c995 !important;
+    box-shadow: 0 0 12px rgba(53, 201, 149, 0.5) !important;
+}
+.skill,
+.results-header h2 span {
+    color: #8de0b9 !important;
+    background: rgba(40, 160, 111, 0.15) !important;
+}
+.view-button,
+.github-verify-button {
+    color: #8cdbb5 !important;
+    border-color: rgba(77, 197, 143, 0.28) !important;
+    background: rgba(32, 137, 91, 0.12) !important;
+}
+
+/* Preserve red only for destructive actions */
+.remove-talent-button {
+    color: #f08b91 !important;
+    border-color: rgba(224, 82, 95, 0.24) !important;
+    background: rgba(224, 82, 95, 0.08) !important;
+}
+
+/* Text and divider contrast */
+.section-header h2,
+.results-header h2,
+.candidate-name,
+.talent-pool-card h3,
+.empty-state h3 {
+    color: #eaf6ee !important;
+}
+.section-header p,
+.search-status,
+.candidate-role,
+.talent-pool-card p,
+.empty-state p,
+.source-title,
+.checkbox {
+    color: #9bb5a5 !important;
+}
+.sources,
+.talent-pool-card-actions,
+footer {
+    border-color: rgba(178, 225, 199, 0.12) !important;
+}
+footer {
+    color: #9bb5a5 !important;
+    background: rgba(7, 26, 18, 0.34) !important;
+}
+footer a,
+body .auth-card a {
+    color: #83d9b1 !important;
+}
+body .auth-card {
+    border-color: rgba(178, 225, 199, 0.15) !important;
+    background: linear-gradient(135deg, rgba(22, 57, 41, 0.90), rgba(10, 34, 24, 0.92)) !important;
+    box-shadow: 0 22px 60px rgba(0, 10, 6, 0.32), inset 0 1px rgba(255,255,255,0.05) !important;
+    -webkit-backdrop-filter: blur(22px) !important;
+    backdrop-filter: blur(22px) !important;
+}
+body .auth-card .subtitle,
+body .auth-card p {
+    color: #b1c9bb !important;
+}
+
+/* Responsive logo and navigation */
+@media (max-width: 900px) {
+    .navbar {
+        width: calc(100% - 28px) !important;
+        padding: 10px 15px !important;
+        gap: 12px !important;
+    }
+    .navbar .logo img,
+    .navbar .logo > img,
+    .navbar .logo .in-sai-logo {
+        width: 164px !important;
+        height: 52px !important;
+        max-width: 164px !important;
+        max-height: 52px !important;
+    }
+}
+@media (max-width: 600px) {
+    .navbar {
+        align-items: flex-start !important;
+        padding: 10px 12px !important;
+        gap: 9px !important;
+    }
+    .navbar .logo,
+    .navbar .logo a {
+        width: 100% !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+    }
+    .navbar .logo img,
+    .navbar .logo > img,
+    .navbar .logo .in-sai-logo {
+        width: 150px !important;
+        height: 48px !important;
+        max-width: 150px !important;
+        max-height: 48px !important;
+        object-position: left center !important;
+    }
+    .navbar nav {
+        justify-content: flex-start !important;
+    }
+}
+
+/* Gentle hover response, with reduced-motion support retained above */
+.category,
+.candidate-card,
+.talent-pool-card,
+.search-container,
+.navbar {
+    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease !important;
+}
