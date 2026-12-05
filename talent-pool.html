@@ -33,19 +33,24 @@
     <style>
 
         /* =====================================================
-           BULK TOOLBAR
+           TALENT POOL — FOREST GREEN GLASS ACCENTS
+           Page styling only; authentication and JS are unchanged.
         ====================================================== */
 
+        /* Bulk toolbar */
         .bulk-toolbar {
             display: flex;
             align-items: center;
             flex-wrap: wrap;
             gap: 16px;
             margin-bottom: 16px;
-            padding: 12px 16px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            background: rgba(255, 255, 255, 0.025);
+            padding: 13px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(178, 225, 199, 0.14);
+            background: rgba(23, 55, 43, 0.38);
+            box-shadow: 0 8px 24px rgba(0, 10, 7, 0.16), inset 0 1px rgba(255,255,255,0.035);
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
         }
 
         .bulk-select-all {
@@ -53,35 +58,47 @@
             align-items: center;
             gap: 8px;
             font-size: 13px;
+            color: #dcebe2;
             cursor: pointer;
+        }
+
+        .bulk-select-all input,
+        .candidate-select-checkbox {
+            accent-color: #35c995;
         }
 
         .bulk-selected-count {
             font-size: 12px;
-            opacity: 0.6;
+            color: #a9c4b4;
+            opacity: 0.9;
         }
 
         .bulk-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 9px;
             margin-left: auto;
         }
 
         .bulk-actions button:disabled {
             opacity: 0.4;
             cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
         }
 
         .bulk-actions .send-emails-button {
-            border-color: rgba(120, 200, 140, 0.4);
+            border-color: rgba(75, 190, 143, 0.42) !important;
+            background: rgba(39, 167, 123, 0.14) !important;
+            color: #9ce6c1 !important;
         }
 
+        .bulk-actions .send-emails-button:hover:not(:disabled) {
+            background: rgba(39, 167, 123, 0.24) !important;
+            border-color: rgba(99, 213, 169, 0.62) !important;
+        }
 
-        /* =====================================================
-           CANDIDATE SELECT CHECKBOX
-        ====================================================== */
-
+        /* Candidate selection */
         .candidate-select {
             display: flex;
             align-items: flex-start;
@@ -95,20 +112,19 @@
             cursor: pointer;
         }
 
-
-        /* =====================================================
-           BULK EMAIL PROGRESS / RESULTS
-        ====================================================== */
-
+        /* Shared modal backdrop */
         .bulk-email-modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.55);
+            background: rgba(2, 12, 8, 0.72);
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 1000;
             padding: 20px;
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            animation: modalBackdropIn 0.2s ease both;
         }
 
         .bulk-email-modal-backdrop.hidden {
@@ -120,25 +136,38 @@
             max-width: 520px;
             max-height: 80vh;
             overflow-y: auto;
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            background: #1a1218;
-            padding: 24px;
+            border-radius: 18px;
+            border: 1px solid rgba(178, 225, 199, 0.18);
+            background: linear-gradient(145deg, rgba(25, 58, 44, 0.97), rgba(10, 31, 22, 0.98));
+            color: #dcebe2;
+            padding: 25px;
+            box-shadow: 0 24px 70px rgba(0, 8, 5, 0.52), 0 0 35px rgba(39, 167, 123, 0.08);
+            -webkit-backdrop-filter: blur(22px);
+            backdrop-filter: blur(22px);
+            animation: modalCardIn 0.25s ease both;
         }
 
         .bulk-email-modal h3 {
             margin: 0 0 10px;
+            color: #f0f8f2;
+            font-size: 19px;
         }
 
         .bulk-email-modal p {
             margin: 0 0 18px;
             font-size: 13px;
-            opacity: 0.7;
+            line-height: 1.6;
+            color: #abc4b5;
+            opacity: 1;
+        }
+
+        .bulk-email-modal strong {
+            color: #dcebe2;
         }
 
         .bulk-email-summary {
             display: flex;
-            gap: 14px;
+            gap: 10px;
             flex-wrap: wrap;
             margin-bottom: 16px;
             font-size: 13px;
@@ -147,7 +176,9 @@
         .bulk-email-summary span {
             padding: 6px 12px;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(178, 225, 199, 0.15);
+            background: rgba(255, 255, 255, 0.035);
+            color: #c8ded0;
         }
 
         .bulk-email-results-list {
@@ -161,37 +192,110 @@
             gap: 10px;
             padding: 10px 12px;
             border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(178, 225, 199, 0.10);
+            background: rgba(255, 255, 255, 0.025);
+            color: #d2e4d8;
             font-size: 12px;
         }
 
         .bulk-email-result-row .status-sent {
-            color: #7fd99a;
+            color: #7fd9a8;
         }
 
         .bulk-email-result-row .status-skipped {
-            color: #d9c37f;
+            color: #dfcc87;
         }
 
         .bulk-email-result-row .status-failed {
-            color: #e0838a;
+            color: #e58c94;
         }
 
         .bulk-email-modal-actions {
             margin-top: 18px;
             display: flex;
             justify-content: flex-end;
+            gap: 10px;
         }
 
         .bulk-email-modal-actions button {
             padding: 9px 18px;
-            border-radius: 8px;
+            border-radius: 9px;
             cursor: pointer;
         }
 
+        /* Email settings fields */
+        .outreach-field {
+            margin-bottom: 15px;
+        }
+
+        .outreach-field label {
+            display: block;
+            margin-bottom: 7px;
+            color: #c6d9cc;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .outreach-field input {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 42px;
+            padding: 10px 12px;
+            border: 1px solid rgba(178, 225, 199, 0.17);
+            border-radius: 9px;
+            outline: none;
+            background: rgba(4, 20, 13, 0.48);
+            color: #edf7f0;
+            font: inherit;
+            font-size: 13px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .outreach-field input::placeholder {
+            color: #789384;
+        }
+
+        .outreach-field input:focus {
+            border-color: rgba(99, 213, 169, 0.65);
+            background: rgba(7, 29, 19, 0.72);
+            box-shadow: 0 0 0 3px rgba(53, 201, 149, 0.12);
+        }
+
+        /* Modal and page entrance motion */
+        @keyframes modalBackdropIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes modalCardIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Header logo uses the same balanced size as the main page */
+        .navbar .logo {
+            flex: 0 0 auto;
+        }
+
+        .navbar .logo .in-sai-logo {
+            display: block;
+            width: 184px;
+            height: 58px;
+            object-fit: contain;
+            object-position: left center;
+        }
+
+        @media (max-width: 900px) {
+            .bulk-toolbar {
+                align-items: flex-start;
+            }
+
+            .bulk-actions {
+                margin-left: 0;
+            }
+        }
 
         @media (max-width: 600px) {
-
             .bulk-toolbar {
                 flex-direction: column;
                 align-items: flex-start;
@@ -203,9 +307,25 @@
             }
 
             .bulk-actions button {
-                flex: 1;
+                flex: 1 1 auto;
             }
 
+            .bulk-email-modal {
+                padding: 20px;
+                border-radius: 15px;
+            }
+
+            .navbar .logo .in-sai-logo {
+                width: 150px;
+                height: 48px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .bulk-email-modal-backdrop,
+            .bulk-email-modal {
+                animation: none !important;
+            }
         }
 
     </style>
@@ -248,7 +368,7 @@
                 class="in-sai-logo"
                 src="/in-sai-logo.png"
                 alt="In SAI"
-                style="display:block; width:150px; height:46px; object-fit:contain; object-position:left center;"
+                style="display:block; width:184px; height:58px; object-fit:contain; object-position:left center;"
             >
 
         </a>
