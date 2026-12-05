@@ -425,232 +425,319 @@
             }
         }
 
-    
-        /* =====================================================
-           IN SAI — PREMIUM BLUE OUTREACH THEME
-           Visual styling only; existing page structure and logic
-           are preserved.
-        ====================================================== */
 
+        /* =====================================================
+           IN SAI — PREMIUM EMERALD GLASS OUTREACH UI
+           Reference direction: cinematic dark glass dashboard,
+           with emerald-green lighting instead of blue.
+           Visual-only CSS; page structure and JavaScript stay intact.
+        ====================================================== */
         :root {
-            --outreach-accent: #70a8ff;
-            --outreach-accent-strong: #397de5;
-            --outreach-border: rgba(142, 183, 255, 0.20);
-            --outreach-panel: rgba(13, 27, 52, 0.76);
+            --outreach-accent: #52e39a !important;
+            --outreach-accent-strong: #19b96c;
+            --outreach-glass: rgba(8, 27, 20, .64);
+            --outreach-border: rgba(137, 255, 190, .19);
+            --outreach-text: #f0fff6;
+            --outreach-muted: rgba(220, 244, 229, .68);
         }
 
+        html, body {
+            min-height: 100%;
+            background: #04110c !important;
+            color: var(--outreach-text) !important;
+        }
         body {
-            color: #edf4ff;
-            background: #071326;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(ellipse at 12% 10%, rgba(26, 177, 101, .30), transparent 34%),
+                radial-gradient(ellipse at 88% 22%, rgba(53, 220, 137, .20), transparent 32%),
+                radial-gradient(ellipse at 50% 100%, rgba(9, 103, 62, .28), transparent 42%),
+                linear-gradient(135deg, #020b08 0%, #071b13 48%, #03110c 100%) !important;
+            background-attachment: fixed !important;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: .34;
+            background-image: linear-gradient(rgba(151,255,195,.035) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(151,255,195,.035) 1px, transparent 1px);
+            background-size: 54px 54px;
+            mask-image: linear-gradient(to bottom, black, transparent 88%);
+        }
+        .background {
+            pointer-events: none;
+            opacity: 1 !important;
+            z-index: 0;
+        }
+        .background .orb {
+            background: rgba(31, 205, 116, .22) !important;
+            filter: blur(105px) !important;
+            opacity: .8 !important;
+            animation: emeraldFloat 13s ease-in-out infinite alternate;
+        }
+        .background .orb-two { animation-delay: -6s; }
+        .background .grid { opacity: .12 !important; }
+
+        .navbar {
+            position: relative;
+            z-index: 2;
+            background: rgba(3, 17, 12, .70) !important;
+            border: 1px solid rgba(133, 255, 186, .19) !important;
+            border-radius: 20px !important;
+            box-shadow: 0 16px 48px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.08) !important;
+            backdrop-filter: blur(24px) saturate(145%) !important;
+            -webkit-backdrop-filter: blur(24px) saturate(145%) !important;
+            animation: navReveal .8s cubic-bezier(.2,.7,.2,1) both;
+        }
+        .navbar nav a, .navbar a, .navbar .nav-status, .navbar .view-button {
+            color: rgba(238,255,245,.82) !important;
+        }
+        .navbar nav a {
+            border-radius: 11px;
+            transition: color .25s ease, background .25s ease, box-shadow .25s ease, transform .25s ease;
+        }
+        .navbar nav a:hover, .navbar nav a.active {
+            color: #8fffc0 !important;
+            background: rgba(45, 205, 119, .13) !important;
+            box-shadow: inset 0 0 0 1px rgba(103,255,166,.13), 0 0 22px rgba(38,205,117,.08);
+            transform: translateY(-1px);
+        }
+        .navbar .logo { flex-shrink: 0; }
+        .navbar .logo img, .navbar .logo > img, .navbar .in-sai-logo {
+            width: 220px !important;
+            height: 72px !important;
+            max-width: 220px !important;
+            object-fit: contain !important;
+            object-position: left center !important;
+            filter: drop-shadow(0 0 12px rgba(67,232,143,.13));
+        }
+        .view-button {
+            background: rgba(43, 194, 111, .12) !important;
+            border: 1px solid rgba(117, 255, 176, .23) !important;
+            border-radius: 999px !important;
+            transition: .25s ease;
+        }
+        .view-button:hover {
+            background: rgba(43, 194, 111, .22) !important;
+            box-shadow: 0 0 22px rgba(49,219,125,.13);
         }
 
         .outreach-main {
             position: relative;
             z-index: 1;
+            max-width: 1320px !important;
         }
-
         .outreach-main .hero {
-            padding-top: 34px;
+            padding-top: 38px;
+            animation: contentReveal .85s .08s cubic-bezier(.2,.7,.2,1) both;
         }
-
-        .outreach-main .hero h1 {
-            color: #f4f8ff;
-            letter-spacing: -0.035em;
+        .outreach-main .hero .eyebrow {
+            color: #70f3a8 !important;
+            letter-spacing: .16em;
+            text-shadow: 0 0 18px rgba(65,238,143,.35);
         }
-
+        .outreach-main .hero h1,
         .outreach-main .hero h1 span {
-            color: #83b5ff;
+            color: #f1fff6 !important;
+            letter-spacing: -.045em;
+            text-shadow: 0 5px 32px rgba(0,0,0,.25);
         }
-
-        .outreach-main .hero-text {
-            color: rgba(220, 233, 255, 0.72);
+        .outreach-main .hero h1 span {
+            background: linear-gradient(100deg, #eafff1 0%, #8dffbb 45%, #39d985 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
+        .outreach-main .hero-text { color: var(--outreach-muted) !important; }
 
+        .outreach-grid { gap: 22px; }
         .outreach-card {
-            background: linear-gradient(145deg, rgba(20, 43, 78, 0.82), rgba(10, 24, 47, 0.88));
-            border: 1px solid var(--outreach-border);
-            border-radius: 20px;
-            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, rgba(17, 48, 34, .72), rgba(4, 20, 14, .78)) !important;
+            border: 1px solid var(--outreach-border) !important;
+            border-radius: 22px !important;
+            box-shadow: 0 22px 60px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.09) !important;
+            backdrop-filter: blur(24px) saturate(145%) !important;
+            -webkit-backdrop-filter: blur(24px) saturate(145%) !important;
+            animation: contentReveal .85s .16s cubic-bezier(.2,.7,.2,1) both;
+            transition: transform .32s ease, border-color .32s ease, box-shadow .32s ease;
         }
+        .outreach-card::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto;
+            height: 1px;
+            pointer-events: none;
+            background: linear-gradient(90deg, transparent, rgba(171,255,205,.48), transparent);
+            opacity: .8;
+        }
+        .outreach-grid > .outreach-card:nth-child(2) { animation-delay: .28s; }
+        .outreach-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(111,255,171,.34) !important;
+            box-shadow: 0 28px 70px rgba(0,0,0,.34), 0 0 32px rgba(35,196,108,.08), inset 0 1px 0 rgba(255,255,255,.12) !important;
+        }
+        .outreach-card h2, .candidate-name, .bulk-queue-item-name,
+        .bulk-queue-item-subject { color: #effff5 !important; }
+        .outreach-main label { color: rgba(220,246,230,.76) !important; }
+        .candidate-detail, .bulk-queue-subtitle, .bulk-queue-item-status,
+        .manual-email-note, .outreach-main .empty { color: rgba(216,240,225,.62) !important; }
+        .candidate-email, .bulk-queue-progress { color: #83f7b2 !important; }
+        .candidate-email.email-override-active { color: #9dffc4 !important; }
 
-        .outreach-card h2 {
-            color: #f3f7ff;
+        .candidate-info, .email-help, .bulk-queue-item {
+            background: rgba(2, 17, 11, .42) !important;
+            border: 1px solid rgba(133,255,184,.14) !important;
+            border-radius: 15px !important;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.045) !important;
+            backdrop-filter: blur(18px) !important;
+            -webkit-backdrop-filter: blur(18px) !important;
         }
+        .email-help { color: rgba(218,241,226,.66) !important; }
+        .email-help strong { color: #dffff0 !important; }
+        .bulk-queue-item { transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+        .bulk-queue-item:hover {
+            transform: translateY(-2px);
+            border-color: rgba(105,255,170,.28) !important;
+            background: rgba(8, 34, 22, .62) !important;
+        }
+        .bulk-queue-item-body { color: rgba(225,245,232,.78) !important; }
 
-        .outreach-main label {
-            color: rgba(216, 230, 255, 0.76);
+        .outreach-main select, .outreach-main input, .outreach-main textarea,
+        .outreach-main .queue-manual-email-input {
+            color: #effff5 !important;
+            background: rgba(1, 14, 9, .58) !important;
+            border: 1px solid rgba(137,255,188,.18) !important;
+            border-radius: 11px !important;
+            box-shadow: inset 0 1px 5px rgba(0,0,0,.18) !important;
+            transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
         }
-
-        .outreach-main select,
-        .outreach-main input,
-        .outreach-main textarea {
-            background: rgba(5, 17, 36, 0.72);
-            color: #f3f7ff;
-            border: 1px solid rgba(142, 183, 255, 0.22);
-            border-radius: 11px;
+        .outreach-main select option { color: #effff5 !important; background: #0b2418 !important; }
+        .outreach-main input::placeholder, .outreach-main textarea::placeholder { color: rgba(205,232,214,.42) !important; }
+        .outreach-main select:focus, .outreach-main input:focus, .outreach-main textarea:focus {
+            border-color: rgba(94,242,155,.72) !important;
+            background: rgba(4, 27, 16, .86) !important;
+            box-shadow: 0 0 0 3px rgba(49,211,117,.13), 0 0 22px rgba(49,211,117,.08) !important;
         }
-
-        .outreach-main select option {
-            background: #102341;
-            color: #f3f7ff;
-        }
-
-        .outreach-main select:focus,
-        .outreach-main input:focus,
-        .outreach-main textarea:focus {
-            border-color: #70a8ff;
-            box-shadow: 0 0 0 3px rgba(83, 145, 239, 0.18);
-        }
-
-        .candidate-info,
-        .email-help,
-        .bulk-queue-item {
-            background: rgba(5, 18, 39, 0.56);
-            border: 1px solid rgba(142, 183, 255, 0.16);
-            border-radius: 13px;
-        }
-
-        .candidate-name,
-        .bulk-queue-item-name,
-        .bulk-queue-item-subject {
-            color: #f3f7ff;
-        }
-
-        .candidate-detail,
-        .bulk-queue-subtitle,
-        .bulk-queue-item-status,
-        .email-help {
-            color: rgba(213, 228, 255, 0.68);
-        }
-
-        .candidate-email,
-        .bulk-queue-progress {
-            color: #8dbaff;
-        }
+        .outreach-main textarea { min-height: 330px; }
 
         .generate-btn {
-            background: linear-gradient(135deg, #4389ee, #2867c7);
-            border: 1px solid rgba(157, 196, 255, 0.24);
-            border-radius: 11px;
-            box-shadow: 0 8px 22px rgba(39, 105, 207, 0.22);
+            color: #032012 !important;
+            background: linear-gradient(115deg, #8dffc0 0%, #43e58e 48%, #18bf70 100%) !important;
+            border: 1px solid rgba(185,255,211,.35) !important;
+            border-radius: 12px !important;
+            box-shadow: 0 9px 28px rgba(22,190,103,.22), inset 0 1px 0 rgba(255,255,255,.42) !important;
+            transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
         }
-
         .generate-btn:hover:not(:disabled) {
-            background: linear-gradient(135deg, #5799f7, #3477dc);
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+            box-shadow: 0 13px 34px rgba(22,190,103,.32), 0 0 24px rgba(68,242,144,.13) !important;
         }
-
-        .copy-btn,
-        .gmail-btn,
-        .draft-btn,
-        .bulk-queue-item-actions button {
-            border: 1px solid rgba(142, 183, 255, 0.22);
-            background: rgba(31, 61, 102, 0.48);
-            color: #eaf2ff;
-            border-radius: 10px;
+        .generate-btn:active:not(:disabled) { transform: translateY(0) scale(.99); }
+        .generate-btn:disabled {
+            color: rgba(229,255,239,.38) !important;
+            background: rgba(118,157,132,.18) !important;
+            border-color: rgba(164,204,177,.12) !important;
+            box-shadow: none !important;
         }
-
-        .copy-btn:hover:not(:disabled),
-        .draft-btn:hover:not(:disabled),
-        .bulk-queue-item-actions button:hover:not(:disabled) {
-            background: rgba(57, 104, 166, 0.48);
-        }
-
-        .gmail-btn {
-            background: linear-gradient(135deg, #347fe5, #245eb5);
-            border-color: rgba(142, 183, 255, 0.24);
-        }
-
-        .gmail-btn:hover:not(:disabled) {
-            background: linear-gradient(135deg, #438ff3, #2d70ce);
-            border-color: rgba(170, 205, 255, 0.42);
-        }
-
+        .copy-btn, .gmail-btn, .draft-btn, .bulk-queue-item-actions button,
         .manual-email-row button {
-            border-color: rgba(112, 168, 255, 0.48);
-            background: rgba(60, 119, 204, 0.16);
-            color: #9bc4ff;
-            border-radius: 10px;
+            color: #eafff1 !important;
+            background: rgba(31, 82, 54, .42) !important;
+            border: 1px solid rgba(138,255,187,.22) !important;
+            border-radius: 10px !important;
+            transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
         }
-
-        .manual-email-row button:hover {
-            background: rgba(60, 119, 204, 0.28);
+        .gmail-btn {
+            color: #042113 !important;
+            background: linear-gradient(115deg, #81f9b3, #2bd47d) !important;
+            border-color: rgba(154,255,194,.32) !important;
         }
-
-        .generated-indicator {
-            background: rgba(81, 171, 133, 0.13);
-            color: #8be0b7;
-            border: 1px solid rgba(105, 211, 164, 0.18);
-            border-radius: 10px;
+        .copy-btn:hover:not(:disabled), .draft-btn:hover:not(:disabled),
+        .bulk-queue-item-actions button:hover:not(:disabled), .manual-email-row button:hover {
+            transform: translateY(-2px);
+            background: rgba(43,128,77,.55) !important;
+            border-color: rgba(144,255,190,.42) !important;
+            box-shadow: 0 7px 20px rgba(0,0,0,.18);
         }
-
-        .status.info {
-            background: rgba(79, 139, 222, 0.14);
-            color: #a9ccff;
+        .gmail-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+            box-shadow: 0 9px 24px rgba(24,198,105,.23) !important;
         }
+        .copy-btn:disabled, .gmail-btn:disabled, .draft-btn:disabled,
+        .bulk-queue-item-actions button:disabled {
+            opacity: .42;
+            cursor: not-allowed;
+            box-shadow: none !important;
+        }
+        .manual-email-row button { color: #9dffc3 !important; }
 
+        .generated-indicator, .generated-indicator.show {
+            color: #9affc0 !important;
+            background: rgba(38,180,99,.13) !important;
+            border: 1px solid rgba(105,255,165,.2) !important;
+            border-radius: 10px !important;
+        }
         .status.success {
-            background: rgba(81, 171, 133, 0.13);
-            color: #8be0b7;
+            color: #a2ffc5 !important;
+            background: rgba(38,180,99,.14) !important;
+            border: 1px solid rgba(105,255,165,.17);
         }
-
         .status.error {
-            background: rgba(220, 95, 111, 0.13);
-            color: #ffabb4;
+            color: #ffb7b7 !important;
+            background: rgba(190,55,67,.15) !important;
+            border: 1px solid rgba(255,135,145,.16);
         }
-
-        .bulk-queue-item-body {
-            color: rgba(225, 237, 255, 0.78);
+        .status.info {
+            color: #c0f4d5 !important;
+            background: rgba(42,139,87,.15) !important;
+            border: 1px solid rgba(105,255,165,.14);
         }
+        .bulk-queue-card { animation: contentReveal .75s .12s ease both; }
+        .bulk-queue-progress { color: #8fffb9 !important; }
 
-        .outreach-main .empty {
-            color: rgba(213, 228, 255, 0.58);
+        @keyframes contentReveal {
+            from { opacity: 0; transform: translateY(22px); filter: blur(5px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
         }
-
-        .navbar .logo img,
-        .navbar .logo > img,
-        .navbar .in-sai-logo {
-            width: 178px !important;
-            height: 56px !important;
-            max-width: 178px !important;
-            object-fit: contain !important;
-            object-position: left center !important;
-            display: block !important;
+        @keyframes navReveal {
+            from { opacity: 0; transform: translateY(-12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes emeraldFloat {
+            from { transform: translate3d(-2%, -2%, 0) scale(.96); }
+            to { transform: translate3d(3%, 3%, 0) scale(1.08); }
         }
 
         @media (max-width: 900px) {
-            .navbar .logo img,
-            .navbar .logo > img,
-            .navbar .in-sai-logo {
-                width: 164px !important;
-                height: 52px !important;
-                max-width: 164px !important;
+            .navbar .logo img, .navbar .logo > img, .navbar .in-sai-logo {
+                width: 190px !important; height: 64px !important; max-width: 190px !important;
             }
+            .outreach-main { padding-left: 18px; padding-right: 18px; }
         }
-
         @media (max-width: 600px) {
-            .outreach-main {
-                padding-left: 16px;
-                padding-right: 16px;
+            .navbar .logo img, .navbar .logo > img, .navbar .in-sai-logo {
+                width: 165px !important; height: 56px !important; max-width: 165px !important;
             }
-
-            .outreach-card {
-                padding: 19px;
-                border-radius: 16px;
-            }
-
-            .navbar .logo img,
-            .navbar .logo > img,
-            .navbar .in-sai-logo {
-                width: 150px !important;
-                height: 48px !important;
-                max-width: 150px !important;
-            }
-
-            .bulk-queue-item-header {
-                align-items: flex-start;
-                flex-direction: column;
+            .outreach-main { padding-left: 14px; padding-right: 14px; }
+            .outreach-card { padding: 18px !important; border-radius: 17px !important; }
+            .bulk-queue-controls { grid-template-columns: 1fr; }
+            .manual-email-row { flex-direction: column; }
+            .manual-email-row button { min-height: 42px; }
+            .bulk-queue-item-header { align-items: flex-start; flex-direction: column; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
             }
         }
 
