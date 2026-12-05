@@ -5433,3 +5433,87 @@ body {
         align-items: stretch;
     }
 }
+/* =====================================================
+   IN SAI — MOBILE NAVIGATION FIX
+   Keeps navigation visible and touch-accessible
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        position: relative !important;
+        z-index: 1000 !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        width: calc(100% - 20px) !important;
+        height: auto !important;
+        min-height: 0 !important;
+
+        margin: 0 auto !important;
+        padding: 8px 12px 12px !important;
+        gap: 6px !important;
+    }
+
+    /* Logo */
+    .navbar .logo {
+        width: 100%;
+        height: auto !important;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .navbar .logo img,
+    .navbar .logo > img {
+        width: min(220px, 70vw) !important;
+        height: 66px !important;
+        max-height: 66px !important;
+        object-fit: contain !important;
+    }
+
+    /* Navigation links */
+    .navbar nav {
+        display: flex !important;
+        position: relative !important;
+
+        left: auto !important;
+        right: auto !important;
+        transform: none !important;
+
+        width: 100%;
+        margin: 0 !important;
+
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+
+        z-index: 1001 !important;
+        pointer-events: auto !important;
+    }
+
+    /* Make every navigation link touch-accessible */
+    .navbar nav a {
+        display: inline-flex !important;
+        position: relative !important;
+
+        z-index: 1002 !important;
+        pointer-events: auto !important;
+
+        min-height: 44px !important;
+        padding: 10px 12px !important;
+
+        font-size: 12px !important;
+        cursor: pointer !important;
+        touch-action: manipulation;
+    }
+
+    .navbar .nav-status {
+        display: none !important;
+    }
+}
